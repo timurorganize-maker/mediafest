@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #0a0b26;
+  --bg-deep-2: #12123f;
+  --blue-500: #3d4ff0;
+  --blue-600: #2a2fce;
+  --violet-500: #7c3aed;
+  --violet-600: #5b21b6;
+  --ink: #0a0b26;
+  --paper: #f5f4ff;
+}
+
+@theme inline {
+  --color-background: var(--bg-deep);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-deep);
+  color: white;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  letter-spacing: -0.02em;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+::selection {
+  background: var(--violet-500);
+  color: white;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--blue-500), var(--violet-500));
+  border-radius: 8px;
+}
+
+/* animated mesh gradient background */
+.mesh-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(48% 38% at 18% 22%, rgba(61, 79, 240, 0.85) 0%, rgba(61, 79, 240, 0) 100%),
+    radial-gradient(55% 45% at 85% 18%, rgba(124, 58, 237, 0.75) 0%, rgba(124, 58, 237, 0) 100%),
+    radial-gradient(60% 50% at 50% 100%, rgba(43, 47, 190, 0.9) 0%, rgba(43, 47, 190, 0) 100%),
+    linear-gradient(160deg, #171acb 0%, #4b2fd9 45%, #7c3aed 75%, #2a1a7a 100%);
+  background-size: 200% 200%, 200% 200%, 200% 200%, 140% 140%;
+  animation: mesh-move 18s ease-in-out infinite;
+}
+
+@keyframes mesh-move {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50%; }
+  50% { background-position: 30% 40%, 70% 30%, 40% 80%, 100% 50%; }
+  100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50%; }
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, -30px) rotate(6deg); }
+}
+@keyframes float-slower {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-25px, 25px) rotate(-8deg); }
+}
+.float-slow { animation: float-slow 9s ease-in-out infinite; }
+.float-slower { animation: float-slower 13s ease-in-out infinite; }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 22s linear infinite;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
+  color: transparent;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #ffffff 0%, #d9d4ff 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-glow {
+  box-shadow: 0 0 0 rgba(124, 58, 237, 0);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.55);
+  transform: translateY(-2px);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+}
